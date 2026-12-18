@@ -1738,6 +1738,16 @@ final class AccountPanel {
                         MobileEmbyAccounts.statusSummary(a),
                         () -> EmbyEngine.openManager(a)));
 
+        card.addView(buildGroupedDivider(a));
+        card.addView(
+                buildGroupedRow(
+                        a,
+                        ICON_CLOUD,
+                        0xff22c55e,
+                        "连接飞牛影视（fnOS）",
+                        MobileFnosAccounts.statusSummary(a),
+                        () -> MobileFnosAccounts.openManager(a)));
+
         section.addView(card, new LinearLayout.LayoutParams(-1, -2));
         return section;
     }

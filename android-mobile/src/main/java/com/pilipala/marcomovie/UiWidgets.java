@@ -331,6 +331,17 @@ final class UiWidgets {
         rows.add(
                 MobileSectionGroup.navRow(
                         a,
+                        MobileIcons.IC_NETDISK,
+                        0xFF22C55E,
+                        "连接飞牛影视（fnOS）",
+                        "局域网原生媒体库",
+                        () -> {
+                            if (handleRef[0] != null) handleRef[0].dismiss();
+                            MobileFnosAccounts.openManager(a);
+                        }));
+        rows.add(
+                MobileSectionGroup.navRow(
+                        a,
                         MobileIcons.IC_FOLDER,
                         0xFF0EA5E9,
                         "挂载 AList / OpenList 网盘",

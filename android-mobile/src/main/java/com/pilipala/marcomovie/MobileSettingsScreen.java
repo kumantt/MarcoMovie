@@ -2065,6 +2065,16 @@ final class MobileSettingsScreen {
                                 embyCount > 0 ? (embyCount + " 台") : "未连接",
                                 () -> EmbyEngine.openManager(a)),
                         "ms-emby"));
+        driveRows.add(
+                tagged(
+                        MobileSectionGroup.navRow(
+                                a,
+                                MobileIcons.IC_LIVE,
+                                TINT_GREEN,
+                                "飞牛影视（fnOS）",
+                                MobileFnosAccounts.statusSummary(a),
+                                () -> MobileFnosAccounts.openManager(a)),
+                        "ms-fnos"));
         addSection(a, body, "云盘与私有媒体库", null, driveRows);
 
         // Section ②: 影片资料、评分与追剧 (single canonical home for metadata, ratings & badges)

@@ -140,7 +140,8 @@ final class SourceController {
         if (s == null || !isSafeCrossDepotSite(cfg, s)) return false;
         Cms.Config effCfg = s.ownerConfig != null ? s.ownerConfig : cfg;
         String api = s.api == null ? "" : s.api;
-        return api.startsWith(MobileEmbyLibrary.PREFIX)
+        return api.startsWith(MobileFnosAccounts.PREFIX)
+                || api.startsWith(MobileEmbyLibrary.PREFIX)
                 || api.startsWith(AlistEngine.PREFIX)
                 || api.startsWith("catpaw://")
                 || HttpT4Engine.eligible(s)
@@ -198,7 +199,8 @@ final class SourceController {
                     final Cms.Site s = NetdiskCookieSync.siteForRuntime(a, siteCfg, requestedSite);
                     SourceEngine raw;
                     String api = s.api == null ? "" : s.api;
-                    if (api.startsWith(MobileEmbyLibrary.PREFIX)) raw = new EmbyEngine(a, s);
+                    if (api.startsWith(MobileFnosAccounts.PREFIX)) raw = new FnosEngine(a, s);
+                    else if (api.startsWith(MobileEmbyLibrary.PREFIX)) raw = new EmbyEngine(a, s);
                     else if (api.startsWith(AlistEngine.PREFIX)) raw = new AlistEngine(a, s);
                     else if (api.startsWith("catpaw://")) raw = new CatPawEngine(a, s);
                     else if (HttpT4Engine.eligible(s)) raw = new HttpT4Engine(s);
